@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السيرة الذاتية — جمال خلف عبد الحفيظ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800;900&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1c1c;
+    --paper:#fbf8f3;
+    --card:#ffffff;
+    --forest:#1b4332;
+    --forest-2:#2d6a4f;
+    --gold:#c8971f;
+    --gold-soft:#f3e3bd;
+    --sage:#e7efe6;
+    --muted:#6b7280;
+    --line:#e7e1d4;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#e9e4d8;
+    font-family:'Cairo', sans-serif;
+    color:var(--ink);
+  }
+
+  body{
+    display:flex;
+    justify-content:center;
+    padding:36px 16px;
+  }
+
+  @media (max-width:600px){
+    body{ padding:0; }
+  }
+
+  .page{
+    width:100%;
+    max-width:900px;
+    background:var(--paper);
+    box-shadow:0 20px 60px rgba(27,67,50,0.18);
+    border-radius:18px;
+    overflow:hidden;
+    animation:rise .5s ease-out;
+  }
+
+  @media (max-width:600px){
+    .page{ border-radius:0; box-shadow:none; }
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg, var(--forest) 0%, var(--forest-2) 100%);
+    color:#fff;
+    padding:44px 48px 34px;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:-60px;
+    top:-60px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+  }
+
+  .hero-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    position:relative;
+    z-index:1;
+  }
+
+  .hero h1{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:2.5rem;
+    margin:0 0 6px;
+    letter-spacing:0.5px;
+  }
+
+  .hero .role-line{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+  }
+
+  .role-pill{
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:5px 16px;
+    border-radius:999px;
+    color:var(--gold-soft);
+  }
+
+  .badge{
+    flex:none;
+    width:104px;
+    height:104px;
+    border-radius:50%;
+    border:3px solid var(--gold);
+    background:rgba(255,255,255,0.06);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-family:'Tajawal', sans-serif;
+    line-height:1;
+  }
+
+  .badge strong{
+    font-size:2rem;
+    font-weight:900;
+    color:var(--gold);
+  }
+
+  .badge span{
+    font-size:0.68rem;
+    margin-top:4px;
+    color:#f2ede0;
+  }
+
+  .contact-strip{
+    position:relative;
+    z-index:1;
+    margin-top:22px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:0.92rem;
+    color:#eef2ee;
+  }
+
+  .contact-strip span{ display:flex; align-items:center; gap:8px; }
+  .contact-strip svg{ width:16px; height:16px; fill:var(--gold); flex:none; }
+
+  /* ---------- BODY GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:1.65fr 1fr;
+    gap:0;
+  }
+
+  .main, .sidebar{ padding:36px 40px; }
+  .sidebar{
+    background:var(--sage);
+    border-inline-start:1px solid var(--line);
+  }
+
+  h2.section-title{
+    font-family:'Tajawal', sans-serif;
+    font-weight:800;
+    font-size:1.15rem;
+    color:var(--forest);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 16px;
+  }
+
+  h2.section-title svg{ width:19px; height:19px; fill:var(--gold); flex:none; }
+
+  .main section, .sidebar section{ margin-bottom:32px; }
+  .main section:last-child, .sidebar section:last-child{ margin-bottom:0; }
+
+  .lede{
+    font-size:0.98rem;
+    line-height:1.9;
+    color:#3b3b3b;
+    margin:0;
+  }
+
+  .job{ margin-bottom:18px; }
+  .job:last-child{ margin-bottom:0; }
+  .job-role{
+    font-family:'Tajawal', sans-serif;
+    font-weight:800;
+    font-size:1.02rem;
+    color:var(--forest-2);
+    margin:0 0 2px;
+  }
+  .job-dates{
+    font-size:0.83rem;
+    color:var(--gold);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+
+  ul.tick-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.tick-list li{
+    position:relative;
+    padding-inline-start:26px;
+    margin-bottom:9px;
+    font-size:0.94rem;
+    line-height:1.75;
+    color:#333;
+  }
+  ul.tick-list li::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:0;
+    top:7px;
+    width:9px;
+    height:9px;
+    background:var(--gold);
+    border-radius:2px;
+    transform:rotate(45deg);
+  }
+
+  .edu-degree{
+    font-family:'Tajawal', sans-serif;
+    font-weight:800;
+    color:var(--forest-2);
+    font-size:1.02rem;
+    margin:0 0 4px;
+  }
+  .edu-meta{ font-size:0.88rem; color:var(--muted); margin:2px 0; }
+
+  /* sidebar bits */
+  .pill-group{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pill{
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--forest);
+    font-size:0.82rem;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:999px;
+  }
+
+  .course-list{ list-style:none; margin:0; padding:0; }
+  .course-list li{
+    font-size:0.87rem;
+    color:#333;
+    padding-inline-start:18px;
+    position:relative;
+    margin-bottom:10px;
+    line-height:1.6;
+  }
+  .course-list li::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:0;
+    top:6px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--forest-2);
+  }
+
+  .lang-row{ margin-bottom:14px; }
+  .lang-row:last-child{ margin-bottom:0; }
+  .lang-name{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.88rem;
+    font-weight:700;
+    color:var(--forest);
+    margin-bottom:6px;
+  }
+  .lang-name em{
+    font-style:normal;
+    font-weight:600;
+    color:var(--muted);
+    font-size:0.8rem;
+  }
+  .dots{ display:flex; gap:5px; }
+  .dots span{
+    width:16px; height:6px; border-radius:3px;
+    background:var(--line);
+  }
+  .dots span.on{ background:var(--gold); }
+
+  .quote-mark{
+    font-family:'Tajawal', sans-serif;
+    color:var(--gold-soft);
+    opacity:0.5;
+  }
+
+  @media (max-width:720px){
+    .grid{ grid-template-columns:1fr; }
+    .sidebar{ border-inline-start:none; border-top:1px solid var(--line); }
+    .hero{ padding:34px 24px 26px; }
+    .main,.sidebar{ padding:28px 24px; }
+    .hero-top{ flex-direction:column; align-items:flex-start; gap:16px; }
+  }
+
+  @media (max-width:480px){
+    .hero{ padding:26px 18px 20px; }
+    .hero h1{ font-size:1.7rem; letter-spacing:0; }
+    .hero .role-line{ font-size:0.92rem; }
+    .role-pill{ padding:4px 12px; font-size:0.85rem; }
+
+    .badge{ width:78px; height:78px; align-self:flex-end; }
+    .badge strong{ font-size:1.5rem; }
+    .badge span{ font-size:0.6rem; }
+
+    .contact-strip{
+      flex-direction:column;
+      gap:10px;
+      margin-top:16px;
+      font-size:0.85rem;
+    }
+
+    .main,.sidebar{ padding:22px 16px; }
+
+    h2.section-title{ font-size:1.02rem; margin-bottom:12px; }
+    h2.section-title svg{ width:16px; height:16px; }
+
+    .main section, .sidebar section{ margin-bottom:24px; }
+
+    .lede{ font-size:0.9rem; line-height:1.8; }
+
+    .job-role{ font-size:0.95rem; }
+    .job-dates{ font-size:0.78rem; }
+    ul.tick-list li{ font-size:0.88rem; padding-inline-start:22px; }
+
+    .edu-degree{ font-size:0.95rem; }
+    .edu-meta{ font-size:0.82rem; }
+
+    .pill-group{ gap:6px; }
+    .pill{ font-size:0.76rem; padding:6px 12px; }
+
+    .course-list li{ font-size:0.83rem; }
+
+    .lang-name{ font-size:0.84rem; }
+    .lang-name em{ font-size:0.75rem; }
+    .dots span{ width:14px; height:5px; }
+  }
+
+  @media print{
+    body{ background:#fff; padding:0; }
+    .page{ box-shadow:none; border-radius:0; max-width:100%; animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>جمال خلف عبد الحفيظ</h1>
+        <div class="role-line">
+          <span class="role-pill">مدرس لغة عربية</span>
+        </div>
+      </div>
+      <div class="badge">
+        <strong>17</strong>
+        <span>سنة خبرة</span>
+      </div>
+    </div>
+
+    <div class="contact-strip">
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        gamalkhalafabdelhafiz@gmail.com
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+        ٠١٠٦٥٣٥١٩٨٣
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3z"/></svg>
+        الهرم، محافظة الجيزة، مصر
+      </span>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="grid">
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg>
+          الهدف المهني
+        </h2>
+        <p class="lede">
+          <span class="quote-mark">"</span>
+          العمل في بيئة تعليمية متميزة تتيح لي توظيف خبراتي التربوية واللغوية في تعليم اللغة العربية، والمساهمة في رفع مستوى الطلاب علميًا وسلوكيًا، مع السعي المستمر للتطوير المهني.
+          <span class="quote-mark">"</span>
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+          الخبرات العملية
+        </h2>
+        <div class="job">
+          <p class="job-role">مدرس لغة عربية — وزارة التربية والتعليم المصرية</p>
+          <p class="job-dates">منذ عام 2008 حتى الآن</p>
+          <ul class="tick-list">
+            <li>تدريس مناهج اللغة العربية لجميع المراحل الدراسية.</li>
+            <li>إعداد خطط دراسية وتقييمات دورية.</li>
+            <li>تنمية مهارات الطلاب في النحو، والبلاغة، والتعبير، والقراءة.</li>
+            <li>المشاركة في لجان الامتحانات والتصحيح ومتابعة الأداء الأكاديمي.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-3.8l-7 3.8-7-3.8z"/></svg>
+          المؤهلات العلمية
+        </h2>
+        <p class="edu-degree">ليسانس آداب وتربية — قسم اللغة العربية</p>
+        <p class="edu-meta">جامعة الفيوم</p>
+        <p class="edu-meta">سنة التخرج: 2007</p>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.6H20l-4.8 3.5L17 17l-5-3.6L7 17l1.8-5.9L4 7.6h6.2z"/></svg>
+          المهارات
+        </h2>
+        <div class="pill-group">
+          <span class="pill">قواعد النحو والصرف</span>
+          <span class="pill">الشرح والتبسيط</span>
+          <span class="pill">إدارة الصف</span>
+          <span class="pill">الوسائل التكنولوجية</span>
+          <span class="pill">إعداد الاختبارات</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          الدورات التدريبية
+        </h2>
+        <ul class="course-list">
+          <li>دورات تطوير مهني لمعلمي اللغة العربية</li>
+          <li>برامج تدريبية في استخدام التكنولوجيا في التعليم</li>
+          <li>ورش عمل في استراتيجيات التعلم النشط</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12.9 3H11v6.5L5.5 21H8l1.2-2.5h5.6L16 21h2.5L12.9 9.5V3zM9.9 16l2.1-4.4 2.1 4.4H9.9z"/></svg>
+          اللغات
+        </h2>
+        <div class="lang-row">
+          <div class="lang-name">اللغة العربية <em>اللغة الأم</em></div>
+          <div class="dots">
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+          </div>
+        </div>
+        <div class="lang-row">
+          <div class="lang-name">اللغة الإنجليزية <em>جيد</em></div>
+          <div class="dots">
+            <span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+</div>
+
+</body>
+</html>
